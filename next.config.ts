@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "cookie", key: "portfolio-language", value: "pl" }],
+        destination: "/pl",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

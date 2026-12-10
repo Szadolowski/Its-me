@@ -1,103 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  /* Poprawiłem literówkę secend -> second */
   --color-custom-main: #121002;
   --color-custom-second: #fffdff;
   --color-custom-addition: #5fe19b;
   --color-custom-addition-2: #036a55;
-
-  /* Definicja fontów z Next.js */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
-:root {
-  --background: #121002;
-  --foreground: #f1f1f1;
-}
-
-/* --- 1. GLOBALNY STYL STRONY --- */
 html {
-  background-color: var(--background);
-  color: var(--foreground);
-  scroll-behavior: smooth; /* Płynne przewijanie do kotwic */
-}
-
-/* --- 2. CUSTOMOWY SCROLLBAR (Kluczowe dla Dark Mode) --- */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
   background: var(--color-custom-main);
-  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  color: #f1f1f1;
+  scrollbar-color: #444 #121002;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 5px;
-  border: 2px solid var(--color-custom-main); /* Margines wokół suwaka */
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-custom-addition); /* Zielony po najechaniu */
-}
-
-/* --- 3. KOLOR ZAZNACZANIA TEKSTU --- */
 ::selection {
+  color: #000;
   background: var(--color-custom-addition);
-  color: #000; /* Czarny tekst na zielonym tle jest czytelniejszy */
 }
 
-/* --- 4. UTILITIES --- */
-@layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; /* Lepsza fizyka (Apple style easing) */
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  /* Zmieniłem nazwy na animate-delay, żeby nie psuć zwykłego delay (transition) */
-  .animate-delay-100 {
-    animation-delay: 100ms;
-  }
-  .animate-delay-200 {
-    animation-delay: 200ms;
-  }
-  .animate-delay-300 {
-    animation-delay: 300ms;
-  }
-  .animate-delay-500 {
-    animation-delay: 500ms;
-  }
-
-  /* Pomocnicza klasa do ukrywania scrollbara w konkretnych kontenerach */
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-  }
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--color-custom-addition);
+  outline-offset: 3px;
 }
 
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 80%);
+  backdrop-filter: blur(5px);
+}
+
+dialog[open] {
+  animation: fade-up 220ms ease-out;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -1,92 +1,48 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MapPin, Copy, Check } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Check, Copy, MapPin } from "lucide-react";
+import type { Locale } from "@/data/navigation";
+import { profile } from "@/data/profile";
 
-export function ContactInfo() {
-  const [emailCopied, setEmailCopied] = useState(false);
-  const email = "rafalcurzydlo.biz@gmail.com";
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
-    setEmailCopied(true);
-    setTimeout(() => setEmailCopied(false), 2000);
-  };
+export function ContactInfo({ locale }: { locale: Locale }) {
+  const [copyStatus, setCopyStatus] = useState<"idle" | "success" | "error">("idle");
+  const en = locale === "en";
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopyStatus("success");
+    } catch {
+      setCopyStatus("error");
+    }
+  }
 
   return (
-    <section className="space-y-8 animate-fade-up animate-delay-100">
-      {/* Status Card */}
-      <div className="p-6 border rounded-xl border-white/10 bg-white/5 backdrop-blur-sm">
-        <h3 className="mb-4 font-mono text-sm tracking-widest text-gray-500 uppercase">
-          Current Status
-        </h3>
-        <div className="flex items-center gap-3">
-          <span className="relative flex w-3 h-3">
-            <span className="absolute inline-flex w-full h-full rounded-full opacity-75 animate-ping bg-custom-addition"></span>
-            <span className="relative inline-flex w-3 h-3 rounded-full bg-custom-addition"></span>
-          </span>
-          <span className="text-xl font-bold text-white">
-            Available for Commission
-          </span>
+    <section className="min-w-0 space-y-4">
+      <div className="rounded-xl border border-custom-addition/25 bg-custom-addition/5 p-5">
+        <h2 className="flex items-center gap-2 text-base font-semibold">
+          <span aria-hidden className="size-2 shrink-0 rounded-full bg-custom-addition" />
+          {en ? "Open to professional opportunities" : "Otwartość na współpracę zawodową"}
+        </h2>
+      </div>
+      <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+        <p className="mb-2 font-mono text-xs text-gray-300">{en ? "Direct email" : "Kontakt e-mail"}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <a href={`mailto:${profile.email}`} className="min-w-0 rounded text-sm font-semibold wrap-anywhere text-custom-addition underline underline-offset-4">{profile.email}</a>
+          <button type="button" onClick={copyEmail} aria-label={en ? "Copy email address" : "Skopiuj adres e-mail"} className="grid size-11 place-items-center rounded-lg border border-white/15 hover:bg-white/10">
+            {copyStatus === "success" ? <Check size={18} aria-hidden /> : <Copy size={18} aria-hidden />}
+          </button>
         </div>
-        <p className="mt-2 text-sm text-gray-400">
-          Open to freelance projects, consulting, and full-time opportunities.
+        <p aria-live="polite" className="mt-2 text-sm text-gray-200 empty:mt-0">
+          {copyStatus === "success" && (en ? "Email address copied." : "Skopiowano adres e-mail.")}
+          {copyStatus === "error" && (en ? "Copying failed. You can select the address and copy it manually." : "Kopiowanie się nie powiodło. Zaznacz adres i skopiuj go ręcznie.")}
         </p>
       </div>
-
-      {/* Contact Details */}
-      <div className="space-y-4">
-        {/* Email z funkcją kopiowania */}
-        <button
-          onClick={handleCopyEmail}
-          className="relative flex items-center w-full gap-4 p-4 text-left transition-all duration-300 border group rounded-xl border-white/10 bg-white/5 hover:bg-white/10 hover:border-custom-addition/30"
-        >
-          <div className="p-3 text-white transition-colors rounded-lg bg-black/40 group-hover:text-custom-addition">
-            <Mail size={24} />
-          </div>
-          <div className="flex-1">
-            <p className="font-mono text-xs text-gray-500 uppercase">
-              Direct Email channel
-            </p>
-            <p className="text-lg font-medium text-white transition-colors group-hover:text-custom-addition">
-              {email}
-            </p>
-          </div>
-          <div className="p-2 text-gray-500 transition-colors rounded-md group-hover:text-white bg-white/5">
-            {emailCopied ? (
-              <Check size={20} className="text-custom-addition" />
-            ) : (
-              <Copy size={20} />
-            )}
-          </div>
-
-          {/* Tooltip 'Copied' */}
-          <AnimatePresence>
-            {emailCopied && (
-              <motion.span
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                className="absolute px-2 py-1 text-xs font-bold text-black rounded right-4 -top-8 bg-custom-addition"
-              >
-                Copied to clipboard!
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </button>
-
-        {/* Lokalizacja */}
-        <div className="flex items-center gap-4 p-4 border rounded-xl border-white/10 bg-white/5">
-          <div className="p-3 text-gray-400 rounded-lg bg-black/40">
-            <MapPin size={24} />
-          </div>
-          <div>
-            <p className="font-mono text-xs text-gray-500 uppercase">
-              Base of Operations
-            </p>
-            <p className="text-lg font-medium text-white">Remote, Poland</p>
-          </div>
+      <div className="flex gap-3 rounded-xl border border-white/10 bg-white/5 p-5">
+        <MapPin size={20} className="mt-0.5 shrink-0 text-custom-addition" aria-hidden />
+        <div>
+          <p className="font-semibold">{profile.location[locale]}</p>
+          <p className="mt-1 text-sm text-gray-300">{en ? "Remote, hybrid or on-site" : "Praca zdalna, hybrydowa lub stacjonarna"}</p>
         </div>
       </div>
     </section>
