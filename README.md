@@ -1,94 +1,61 @@
-# Hi there, It's Me! - Personal Portfolio
+# Its-me
 
-![Next.js](https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+[![CI](https://github.com/Szadolowski/Its-me/actions/workflows/ci.yml/badge.svg)](https://github.com/Szadolowski/Its-me/actions/workflows/ci.yml)
 
-> **Live Demo:** [https://itsmerafal.netlify.app/](https://itsmerafal.netlify.app/)
+![Rafał Curzydło, IT Systems Administrator](public/social-card.jpg)
 
-## 👨‍💻 About the Project
+Bilingual portfolio of Rafał Curzydło, an IT Systems Administrator working across infrastructure, software development and automation.
 
-**Its-me** is my personal portfolio, designed and built from scratch to showcase my journey as a Frontend Developer with a Full Stack mindset. This project serves as a showcase of my skills, experience, and a central contact hub.
+[Live portfolio](https://itsmerafal.netlify.app/)
 
-The site features a modern, dark design with green accents and smooth animations that enhance the User Experience.
+## Features
 
-### ✨ Key Features
+- English pages at the original URLs and Polish counterparts under `/pl`. The language control keeps the current page and remembers the selection for future visits to the homepage.
+- Animated terminal, expandable experience timeline, and project and skill cards with keyboard-accessible detail dialogs.
+- Formspree contact form with validation and an email fallback.
+- Localized metadata, canonical URLs, language alternates, sitemap and robots.txt.
 
-- **"About Me" Section:** Interactive **Timeline** presenting my education and professional experience.
-- **Project Showcase:** An overview of my work and coding achievements.
-- **Skills:** A visual presentation of my tech stack.
-- **Responsiveness:** Fully adapted for both mobile and desktop devices.
+## Stack and structure
 
-## 📸 Gallery
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4 and Motion.
 
-<div align="center">
-  <img src="public/assets/home-preview.png" alt="Home Page" width="100%" style="border-radius: 10px; margin-bottom: 20px;" />
-  <img src="public/assets/timeline-preview.png" alt="Timeline" width="100%" style="border-radius: 10px;" />
-</div>
+- `app/(english)/` and `app/pl/` contain the route entry points and language-specific document layouts.
+- `components/` contains shared page views, navigation, dialogs and contact controls.
+- `data/` contains typed portfolio content, translations, link definitions and metadata.
+- `public/` contains local image assets.
 
-## 🎨 Design System
+## Screenshots
 
-The project utilizes a consistent color palette defined via CSS variables, ensuring easy theme editing and visual consistency across the application.
+- [Polish homepage and language switch](public/assets/home-preview.png)
+- [Interactive experience timeline](public/assets/timeline-preview.png)
 
-|                           Color                           | CSS Variable                | HEX       | Usage                                                                 |
-| :-------------------------------------------------------: | :-------------------------- | :-------- | :-------------------------------------------------------------------- |
-| ![#121002](https://placehold.co/100x40/121002/121002.png) | `--color-custom-main`       | `#121002` | **Main Background** (Deep Dark) - Base for the entire app.            |
-| ![#fffdff](https://placehold.co/100x40/fffdff/fffdff.png) | `--color-custom-secend`     | `#fffdff` | **Main Text** (Off-white) - Ensures high contrast.                    |
-| ![#5fe19b](https://placehold.co/100x40/5fe19b/5fe19b.png) | `--color-custom-addition`   | `#5fe19b` | **Primary Accent** (Mint Green) - Headers, active elements.           |
-| ![#036a55](https://placehold.co/100x40/036a55/036a55.png) | `--color-custom-addition-2` | `#036a55` | **Secondary Accent** (Deep Teal) - Background elements, hover states. |
+## Getting started
 
-### Configuration (Tailwind CSS 4)
+Use Node.js 24 LTS and npm.
 
-Variables are implemented in the base CSS layer, allowing native usage within Tailwind classes.
-
-```css
-@theme {
-  --color-custom-main: #121002;
-  --color-custom-secend: #fffdff;
-  --color-custom-addition: #5fe19b;
-  --color-custom-addition-2: #036a55;
-}
+```sh
+npm ci
+npm run dev
 ```
 
-## 🛠️ Tech Stack
+Open [the local portfolio](http://localhost:3000/).
 
-The project is built on the latest available library versions (**Bleeding Edge**), demonstrating adaptability to the rapidly changing frontend ecosystem.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create the production build |
+| `npm run typecheck` | Generate Next.js route types and run TypeScript |
+| `npm run start` | Serve the production build locally |
 
-- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
-- **Core:** [React 19](https://react.dev/)
-- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/) - Utilizing the latest native CSS features.
-- **Animations:** [Motion](https://motion.dev/) (formerly Framer Motion) - For smooth transitions and micro-interactions.
-- **Language:** TypeScript.
-- **Deployment:** Netlify.
+## Testing
 
-## 🚀 Getting Started Locally
+Run lint, build and typecheck. With the production build running, check both language versions, navigation, project and skill dialogs, reduced motion and keyboard focus. Intercept the Formspree request when checking form success and failure locally.
 
-To run the project on your local machine, follow these steps:
+## CI and deployment
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Szadolowski/Its-me
-   cd its-me
-   ```
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-3. **Run the development server:**
+GitHub Actions runs lint, build and typecheck for pull requests and pushes to `main`. Netlify hosts the portfolio using the repository's existing deployment configuration.
 
-   ```Bash
-   npm run dev
-   ```
+## Author
 
-4. **Open in browser: The application will be available at http://localhost:3000.**
-
-## 📬 Contact
-
-If you want to collaborate or just chat about code:
-
-- **Portfolio / Contact:** [itsmerafal.netlify.app](https://itsmerafal.netlify.app/contact)
-- **LinkedIn:** [Rafał Curzydło](https://www.linkedin.com/in/rafalcurzydlo/)
-- **GitHub:** [Rafał Curzydło](https://github.com/Szadolowski)
-
----
+Rafał Curzydło · [GitHub](https://github.com/Szadolowski) · [LinkedIn](https://www.linkedin.com/in/rafalcurzydlo/)
